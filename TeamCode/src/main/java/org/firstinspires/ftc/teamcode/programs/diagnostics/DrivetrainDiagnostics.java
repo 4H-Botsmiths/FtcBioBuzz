@@ -93,11 +93,11 @@ public class DrivetrainDiagnostics extends LinearOpMode {
   }
 
   public Motor getBackwardsMotor() {
-    if (frontLeft.getVelocity() < MINIMUM_VELOCITY) {
+    if (frontLeft.getVelocity() < -MINIMUM_VELOCITY) {
       return frontLeft;
-    } else if (frontRight.getVelocity() < MINIMUM_VELOCITY) {
+    } else if (frontRight.getVelocity() < -MINIMUM_VELOCITY) {
       return frontRight;
-    } else if (rearLeft.getVelocity() < MINIMUM_VELOCITY) {
+    } else if (rearLeft.getVelocity() < -MINIMUM_VELOCITY) {
       return rearLeft;
     } else if (rearRight.getVelocity() < MINIMUM_VELOCITY) {
       return rearRight;
