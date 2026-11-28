@@ -56,6 +56,11 @@ public class DrivetrainDiagnostics extends LinearOpMode {
   }
 
   public void resetMotors() {
+    //Set all motors to the same direction
+    frontLeft.setDirection(DcMotorEx.Direction.FORWARD);
+    frontRight.setDirection(DcMotorEx.Direction.FORWARD);
+    rearLeft.setDirection(DcMotorEx.Direction.FORWARD);
+    rearRight.setDirection(DcMotorEx.Direction.FORWARD);
     //Make sure that the encoders won't be used when calling setPower()
     frontLeft.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
     frontRight.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
@@ -87,6 +92,20 @@ public class DrivetrainDiagnostics extends LinearOpMode {
     }
   }
 
+  public Motor getBackwardsMotor() {
+    if (frontLeft.getVelocity() < MINIMUM_VELOCITY) {
+      return frontLeft;
+    } else if (frontRight.getVelocity() < MINIMUM_VELOCITY) {
+      return frontRight;
+    } else if (rearLeft.getVelocity() < MINIMUM_VELOCITY) {
+      return rearLeft;
+    } else if (rearRight.getVelocity() < MINIMUM_VELOCITY) {
+      return rearRight;
+    } else {
+      return null;
+    }
+  }
+
   public void evaluateMotor(Motor motor, Telemetry.Item telemetryItem) {
     telemetryItem.setValue("Testing...");
     telemetry.update();
@@ -95,7 +114,15 @@ public class DrivetrainDiagnostics extends LinearOpMode {
     sleep(RUN_DURATION);
     Motor activeMotor = getActiveMotor();
     if (activeMotor == null) {
-      telemetryItem.setValue("Encoder Error");
+      Motor backwardsMotor = getBackwardsMotor();
+      if (backwardsMotor == null) {
+        telemetryItem.setValue("Encoder Error");
+      } else if (backwardsMotor != motor) {
+        telemetryItem.setValue("Encoder Mismatch, Encoder Connected To Port %d, should be %d",
+            backwardsMotor.asDcMotorEx().getPortNumber(), motor.asDcMotorEx().getPortNumber());
+      } else {
+        telemetryItem.setValue("Encoder BACKWARDS (Velocity: %.0f)", motor.getVelocity());
+      }
     } else if (activeMotor != motor) {
       telemetryItem.setValue("Encoder Mismatch, Encoder Connected To Port %d, should be %d",
           activeMotor.asDcMotorEx().getPortNumber(), motor.asDcMotorEx().getPortNumber());
