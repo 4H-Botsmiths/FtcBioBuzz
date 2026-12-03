@@ -4,8 +4,10 @@ import org.firstinspires.ftc.teamcode.constants.DeviceNames;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.Drivetrain;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.Intake;
 import org.firstinspires.ftc.teamcode.hardware.subsystems.Shooter;
+import org.firstinspires.ftc.teamcode.hardware.subsystems.Conveyor;
 
 import com.qualcomm.robotcore.hardware.CRServo;
+import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.DcMotorEx;
 import com.qualcomm.robotcore.hardware.DcMotorSimple;
 import com.qualcomm.robotcore.hardware.HardwareMap;
@@ -28,11 +30,13 @@ public class Robot {
   private final CRServo rightIntake;// right intake motor: gobulida
   private final DcMotorEx intakeMotor;// intake motor: gobulida
 
+  private final DcMotorEx conveyorMotor; //top conveyor drive motor
+
   /* ------------------ Subsystems ------------------ */
   public final Drivetrain drivetrain;// drive train motor: gobulida
   public final Intake intake;// intake motor:yellow jacket
   public final Shooter shooter;// shooter motor: gobulida
-
+  public final Conveyor conveyor; //conveyor motor
 
 
   /**
@@ -55,6 +59,7 @@ public class Robot {
     this.drivetrain = new Drivetrain(this.frontLeft, this.frontRight, this.rearLeft, this.rearRight, drivePPR);
 
     double shooterPPR = ((((1 + (46.0 / 17.0))) * (1 + (46.0 / 11.0))) * 28.0);
+    double conveyorPPR = 1;
 
     DcMotorEx shooterMotorTemp = null;
     try {
@@ -76,5 +81,14 @@ public class Robot {
     }
     this.intakeMotor = intakeMotorTemp;
     this.intake = new Intake(java.util.List.of(this.leftIntake, this.rightIntake), this.intakeMotor);
+
+    DcMotorEx conveyorMotorTemp = null;
+    try {
+      conveyorMotorTemp = hardwareMap.get(DcMotorEx.class, DeviceNames.EH_MOTOR_2.getDeviceName());
+    } catch (Exception e) {
+    }
+    this.conveyorMotor = conveyorMotorTemp;
+    this.conveyor = new Conveyor(conveyorPPR, this.conveyorMotor);
+
   }
 }

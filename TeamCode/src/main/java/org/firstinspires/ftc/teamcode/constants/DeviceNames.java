@@ -8,15 +8,15 @@ package org.firstinspires.ftc.teamcode.constants;
 public enum DeviceNames {
 
   // === CONTROL HUB MOTORS ===
-  CH_MOTOR_0("CH_MOTOR_0"),//this is the left rear. nothing
-  CH_MOTOR_1("CH_MOTOR_1"),//this is the right rear. nothing.
+  CH_MOTOR_0("CH_MOTOR_0"),//this is the left rear. The black / red are reversed!
+  CH_MOTOR_1("CH_MOTOR_1"),//this is the right rear. The black / red are reversed!
   CH_MOTOR_2("CH_MOTOR_2"),//this the front left
   CH_MOTOR_3("CH_MOTOR_3"),//this is the right front
 
   // === EXPANSION HUB MOTORS ===
   EH_MOTOR_0("EH_MOTOR_0"),//this is the shooter
   EH_MOTOR_1("EH_MOTOR_1"),//this is the top intake
-  EH_MOTOR_2("EH_MOTOR_2"),//
+  EH_MOTOR_2("EH_MOTOR_2"),//this is the conveyor
   EH_MOTOR_3("EH_MOTOR_3"),//
 
   // === CONTROL HUB SERVOS ===
