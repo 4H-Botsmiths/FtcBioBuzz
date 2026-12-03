@@ -7,7 +7,7 @@ import org.firstinspires.ftc.teamcode.hardware.Robot;
 
 @TeleOp(name = "Mecanum Drive With Shooting", group = "Template")
 //@Disabled() //! Remove this line when you copy this template
-public class TEMPLATE_MecanumDriveWithShooting extends OpMode {
+public class MecanumDriveWithShooting extends OpMode {
   public Robot robot;
 
   // 
@@ -42,6 +42,15 @@ public class TEMPLATE_MecanumDriveWithShooting extends OpMode {
    */
   @Override
   public void loop() {
+    /* ------------------ Conveyor Controls (Gamepad 2) ------------------*/
+    if (gamepad2.dpad_up) {
+      robot.conveyor.setPower(1.0);  //spin forward full power
+    }else if (gamepad2.dpad_down) {
+      robot.conveyor.setPower(-1.0);  //spin reverse full power
+    } else {
+      robot.conveyor.setPower(0.0); // Off
+    }
+
     /* ------------------ Shooter Controls (Gamepad 2) ------------------ */
     if (gamepad2.right_bumper) {
       robot.shooter.setPower(1.0);  // Forward shooting
@@ -53,9 +62,9 @@ public class TEMPLATE_MecanumDriveWithShooting extends OpMode {
 
 
 /* ------------------ Combined Intake & Outtake (Gamepad 2) ------------------ */
-    if (gamepad2.a) {
+    if (gamepad2.y) {
       robot.intake.setPowerAll(1.0);  // Intake forward
-    } else if (gamepad2.y) {
+    } else if (gamepad2.a) {
       robot.intake.setPowerAll(-1.0); // Outtake reverse
     } else {
       robot.intake.stopAll();         // Stop
