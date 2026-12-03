@@ -49,6 +49,16 @@ public class Robot {
     // Base motor: 28 PPR (likely a bare motor encoder co
     double drivePPR = ((((1 + (46.0 / 17.0))) * (1 + (46.0 / 11.0))) * 28.0);
 
+    //from the goBilda documentation, the Yellow Jacket 312 RPM is 537.7 ticks / rev
+    //from the goBilda documentation, the Yellow Jacket 435 RPM is 383.6 ticks / rev
+    //from the goBilda documentation, the Yellow Jacket 6000 RPM is 28 ticks / rev
+
+    double shooterPPR = 28.0; //this is a 6K motor
+
+    //we have to set the pulses per rotation for the goBilda 435 RPM motor
+
+    double conveyorPPR = 383.6;  //this is a 435 RPM motor
+
     //! Changes the `DeviceNames` below to match the actual motor assignments on the Control Hub.
     this.rearLeft = hardwareMap.get(DcMotorEx.class, DeviceNames.CH_MOTOR_0.getDeviceName());
     this.rearLeft.setDirection(DcMotorSimple.Direction.REVERSE);
@@ -58,8 +68,6 @@ public class Robot {
     this.frontRight = hardwareMap.get(DcMotorEx.class, DeviceNames.CH_MOTOR_3.getDeviceName());
     this.drivetrain = new Drivetrain(this.frontLeft, this.frontRight, this.rearLeft, this.rearRight, drivePPR);
 
-    double shooterPPR = ((((1 + (46.0 / 17.0))) * (1 + (46.0 / 11.0))) * 28.0);
-    double conveyorPPR = 1;
 
     DcMotorEx shooterMotorTemp = null;
     try {
